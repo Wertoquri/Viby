@@ -7,8 +7,4 @@ dist
 *.sqlite
 *.sqlite-journal
 backend/data/*
-backend/uploads/audio/*
-backend/uploads/covers/*
 !backend/data/.gitkeep
-!backend/uploads/audio/.gitkeep
-!backend/uploads/covers/.gitkeep

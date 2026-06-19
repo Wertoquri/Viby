@@ -1,69 +1,60 @@
 # Viby
 
-Viby — це вебдодаток для музичної медіатеки. У ньому можна завантажувати треки, переглядати бібліотеку, створювати плейлісти, додавати пісні в улюблене та слухати музику через окрему панель плеєра.
+Viby is a bilingual music-library web application with uploads, search, genres, favorites, playlists and a persistent audio player. It is a compact example of a media-heavy React interface backed by an Express API and SQLite.
 
-## Основний функціонал
+## Client demo
 
-- Завантаження MP3-треків з назвою, автором, жанром і обкладинкою.
-- Перегляд рекомендацій на головному екрані.
-- Живий пошук за назвою або автором.
-- Фільтрація за жанрами.
-- Додавання треків в улюблене.
-- Створення плейлістів.
-- Додавання треків у плейлісти.
-- Видалення треків з бібліотеки.
-- Видалення плейлістів без видалення самих треків.
-- Правий висувний плеєр з обкладинкою, прогресом, гучністю і кнопками керування.
-- Приховування та показ плеєра.
-- Перемикання попереднього і наступного треку з плеєра.
-- Автоматичне перемикання музики в плейлістах і рекомендаціях.
-- Розумний автопідбір наступної пісні.
-- Збереження поточного треку та режиму автопідбору в localStorage.
-- Перемикання мови інтерфейсу між українською та англійською.
+```bash
+docker compose up --build
+```
 
-## Технології
+Open http://localhost:5173. The first start creates a license-safe generated audio sample and a demo playlist; no copyrighted media is distributed with the repository.
 
-- Frontend: React, Vite, Material UI.
-- Backend: Node.js, Express, Multer.
-- Database: SQLite через `node:sqlite`.
-- File storage: локальне зберігання MP3-файлів і обкладинок.
+## Demo walkthrough
 
-## Структура проєкту
+1. Play the generated track and use progress and volume controls.
+2. Search and filter the library.
+3. Toggle favorites and create a playlist.
+4. Upload an MP3 with cover art.
+5. Switch between Ukrainian and English.
 
-- `frontend/src/components` — React-компоненти інтерфейсу.
-- `frontend/src/context` — глобальний стан додатку.
-- `frontend/src/hooks` — логіка аудіоплеєра.
-- `frontend/src/i18n` — переклади.
-- `frontend/src/services` — запити до API.
-- `backend/src/controllers` — обробники HTTP-запитів.
-- `backend/src/routes` — маршрути API.
-- `backend/src/services` — робота з базою даних.
-- `backend/src/config` — налаштування середовища, бази даних і завантажень.
-- `backend/uploads` — завантажені аудіо та обкладинки.
-- `backend/data` — SQLite-база даних.
+## Architecture
 
-## Скрипти
+```text
+React 19 + Material UI
+          | HTTP
+Express 5 + Multer
+          |
+SQLite + local media volume
+```
 
-- `npm run dev` — запускає backend і frontend одночасно.
-- `npm run start` — запускає тільки backend.
-- `npm run build` — збирає frontend для production.
-- `npm run db:init` — ініціалізує SQLite-схему.
-- `npm run dev --workspace frontend` — запускає тільки Vite frontend.
-- `npm run dev --workspace backend` — запускає тільки Express backend через nodemon.
+## Local development
 
-## Локальні адреси
+Requires Node.js 22+ because the backend uses `node:sqlite`.
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:4000`
+```bash
+cp .env.example .env
+npm ci
+npm run dev
+```
 
-## Основні API endpoints
+Frontend: http://localhost:5173. API: http://localhost:4000. Health: http://localhost:4000/api/health.
 
-- `GET /api/tracks` — отримати всі треки.
-- `POST /api/tracks` — завантажити трек з MP3, обкладинкою і метаданими.
-- `PATCH /api/tracks/:id/favorite` — змінити статус улюбленого треку.
-- `DELETE /api/tracks/:id` — видалити трек і його файли.
-- `GET /api/playlists` — отримати всі плейлісти.
-- `POST /api/playlists` — створити плейліст.
-- `POST /api/playlists/:id/tracks` — додати трек у плейліст.
-- `DELETE /api/playlists/:id/tracks/:trackId` — прибрати трек з плейліста.
-- `DELETE /api/playlists/:id` — видалити плейліст.
+## Quality checks
+
+```bash
+npm test
+npm run build
+docker compose config
+```
+
+GitHub Actions runs these checks for every pull request and push to `main`.
+
+## Production notes
+
+- Persist `/app/data` and `/app/uploads` volumes.
+- Restrict upload size and accepted media types for public deployments.
+- Put authentication and object storage in front of multi-user deployments.
+- Set `DEMO_SEED=false` outside demonstrations.
+
+MIT licensed.

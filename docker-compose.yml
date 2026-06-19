@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./backend
+    environment: { PORT: 4000, CLIENT_URL: "http://localhost:5173", DEMO_SEED: "true" }
+    volumes: [viby-data:/app/data, viby-uploads:/app/uploads]
+  web:
+    build: ./frontend
+    ports: ["5173:80"]
+    depends_on: [api]
+volumes: { viby-data: {}, viby-uploads: {} }

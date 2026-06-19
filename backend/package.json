@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon --exec \"node --no-warnings\" src/server.js",
     "start": "node --no-warnings src/server.js",
-    "db:init": "node --no-warnings src/config/database.js"
+    "db:init": "node --no-warnings src/config/database.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
